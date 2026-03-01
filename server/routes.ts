@@ -2248,5 +2248,40 @@ Return ONLY valid JSON with this structure:
     }
   });
 
+  // ===== INITIATIVE: الإمارات خط أحمر =====
+  app.get("/api/initiative/supporters", async (_req, res) => {
+    try {
+      const supporters = await storage.getInitiativeSupporters();
+      const count = supporters.length;
+      // Return only non-anonymous names + count
+      const publicList = supporters.map(s => ({
+        id: s.id,
+        name: s.isAnonymous ? "مجهول / Anonymous" : s.name,
+        nationality: s.nationality,
+        message: s.message || null,
+        createdAt: s.createdAt,
+      }));
+      res.json({ count, supporters: publicList });
+    } catch (error: any) {
+      console.error("[INITIATIVE] Error fetching supporters:", error);
+      res.status(500).json({ error: "Failed to fetch supporters" });
+    }
+  });
+
+  app.post("/api/initiative/supporters", async (req, res) => {
+    try {
+      const { insertInitiativeSupporterSchema } = await import("@shared/schema.ts");
+      const parsed = insertInitiativeSupporterSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ error: "Invalid data", details: parsed.error.flatten() });
+      }
+      const supporter = await storage.addInitiativeSupporter(parsed.data);
+      res.status(201).json({ success: true, supporter });
+    } catch (error: any) {
+      console.error("[INITIATIVE] Error adding supporter:", error);
+      res.status(500).json({ error: "Failed to add supporter" });
+    }
+  });
+
   return httpServer;
 }

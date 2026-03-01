@@ -1,13 +1,15 @@
-import { 
+import {
   users, userReputation, scamReports, alerts, watchlist, securityLogs,
   liveMonitoring, escrowTransactions, slippageCalculations, encryptedAuditLogs,
-  type User, type InsertUser, type UserReputation, type ScamReport, 
+  initiativeSupporters,
+  type User, type InsertUser, type UserReputation, type ScamReport,
   type Alert, type InsertAlert, type Watchlist, type InsertWatchlist,
   type SecurityLog, type InsertSecurityLog, type InsertScamReport,
   type LiveMonitoring, type InsertLiveMonitoring,
   type EscrowTransaction, type InsertEscrowTransaction,
   type SlippageCalculation, type InsertSlippageCalculation,
-  type EncryptedAuditLog, type InsertEncryptedAuditLog
+  type EncryptedAuditLog, type InsertEncryptedAuditLog,
+  type InitiativeSupporter, type InsertInitiativeSupporter
 } from "@shared/schema.ts";
 import { db } from "./db";
 import { eq, desc, and } from "drizzle-orm";
@@ -76,6 +78,11 @@ export interface IStorage {
   getAuditLogs(): Promise<EncryptedAuditLog[]>;
   getAuditLogsByAddress(address: string): Promise<EncryptedAuditLog[]>;
   createAuditLog(data: InsertEncryptedAuditLog): Promise<EncryptedAuditLog>;
+
+  // Initiative Supporters
+  getInitiativeSupporters(): Promise<InitiativeSupporter[]>;
+  getSupporterCount(): Promise<number>;
+  addInitiativeSupporter(data: InsertInitiativeSupporter): Promise<InitiativeSupporter>;
 
   // Risk Assessment
   getRiskLevel(walletAddress: string): Promise<{
@@ -383,6 +390,21 @@ export class DatabaseStorage implements IStorage {
       walletAddress: data.walletAddress.toLowerCase(),
     }).returning();
     return item;
+  }
+
+  // Initiative Supporters
+  async getInitiativeSupporters(): Promise<InitiativeSupporter[]> {
+    return await db.select().from(initiativeSupporters).orderBy(desc(initiativeSupporters.createdAt));
+  }
+
+  async getSupporterCount(): Promise<number> {
+    const result = await db.select().from(initiativeSupporters);
+    return result.length;
+  }
+
+  async addInitiativeSupporter(data: InsertInitiativeSupporter): Promise<InitiativeSupporter> {
+    const [supporter] = await db.insert(initiativeSupporters).values(data).returning();
+    return supporter;
   }
 
   // دالة تقييم المخاطر الحقيقية - الصدق التقني المطلق

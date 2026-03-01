@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Shield, Lock, Eye, CheckCircle, FileCheck, ChevronRight, Zap, BookOpen, HelpCircle, Mail, Users, Home as HomeIcon, FileText, LogIn, UserPlus, LayoutDashboard, Menu, CreditCard } from "lucide-react";
+import { Shield, Lock, Eye, CheckCircle, FileCheck, ChevronRight, Zap, BookOpen, HelpCircle, Mail, Users, Home as HomeIcon, FileText, LogIn, UserPlus, LayoutDashboard, Menu, CreditCard, Flag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +24,7 @@ export default function Home() {
   const sidebarItems = [
     { href: "/", label: language === "en" ? "Home" : "الرئيسية", icon: HomeIcon },
     { href: "/about", label: t.aboutUs, icon: Shield },
+    { href: "/initiative", label: language === "en" ? "🇦🇪 Initiative" : "🇦🇪 المبادرة", icon: Flag },
     { href: "/learning-center", label: t.learningCenter, icon: BookOpen },
     { href: "/pricing", label: language === "en" ? "Pricing" : "الأسعار", icon: CreditCard },
     { href: "/faq", label: t.faq, icon: HelpCircle },
@@ -59,6 +60,7 @@ export default function Home() {
     { href: "/pricing", label: language === "en" ? "Pricing" : "الأسعار" },
     { href: "/faq", label: t.faq },
     { href: "/contact", label: t.contactUs },
+    { href: "/initiative", label: language === "en" ? "🇦🇪 Initiative" : "🇦🇪 المبادرة" },
     { href: "/dashboard", label: language === "en" ? "Platform" : "البلاتفورم" },
   ];
 

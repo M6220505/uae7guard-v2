@@ -18,6 +18,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import NotFound from "@/pages/not-found";
+import InitiativePage from "@/pages/initiative";
 import Home from "@/pages/home";
 import LandingPage from "@/pages/landing";
 import About from "@/pages/about";
@@ -272,7 +273,7 @@ function Router() {
     return <Redirect to={legacyRedirects[location]} />;
   }
 
-  const simplePages = ["/about", "/contact", "/learning-center", "/faq", "/privacy", "/terms", "/login", "/signup", "/forgot-password", "/reset-password", "/pricing"];
+  const simplePages = ["/about", "/contact", "/learning-center", "/faq", "/privacy", "/terms", "/login", "/signup", "/forgot-password", "/reset-password", "/pricing", "/initiative"];
   
   if (simplePages.includes(location)) {
     return (
@@ -291,6 +292,7 @@ function Router() {
           <Route path="/forgot-password" component={ForgotPassword} />
           <Route path="/reset-password" component={ResetPassword} />
           <Route path="/pricing" component={Pricing} />
+          <Route path="/initiative" component={InitiativePage} />
         </Switch>
       </SimpleLayout>
     );

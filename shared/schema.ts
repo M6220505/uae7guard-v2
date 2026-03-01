@@ -376,6 +376,30 @@ export type InsertSlippageCalculation = z.infer<typeof insertSlippageCalculation
 export type EncryptedAuditLog = typeof encryptedAuditLogs.$inferSelect;
 export type InsertEncryptedAuditLog = z.infer<typeof insertEncryptedAuditLogSchema>;
 
+// Initiative Supporters - "الإمارات خط أحمر"
+export const initiativeSupporters = pgTable("initiative_supporters", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  nationality: text("nationality").notNull(),
+  message: text("message"),
+  isAnonymous: boolean("is_anonymous").default(false).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (table) => [
+  index("initiative_supporters_created_idx").on(table.createdAt),
+]);
+
+export const insertInitiativeSupporterSchema = createInsertSchema(initiativeSupporters).omit({
+  id: true,
+  createdAt: true,
+}).extend({
+  name: z.string().min(2).max(100),
+  nationality: z.string().min(2).max(60),
+  message: z.string().max(280).optional(),
+});
+
+export type InitiativeSupporter = typeof initiativeSupporters.$inferSelect;
+export type InsertInitiativeSupporter = z.infer<typeof insertInitiativeSupporterSchema>;
+
 // Hybrid Verification Types (for 10,000+ AED transactions)
 export interface HybridVerificationInput {
   walletAddress: string;
